@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAY IT AMERICAN – A1 Beginner Final Written Examination</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        siaBlue: {
+                            DEFAULT: '#0A2463',
+                            mid: '#1E3A8A',
+                            light: '#EFF6FF',
+                            dark: '#06163D'
+                        },
+                        siaRed: {
+                            DEFAULT: '#D90429',
+                            hover: '#B90322',
+                            light: '#FFF1F2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                        arabic: ['Cairo', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background-color: #F3F6FA;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        /* Subtle American striped accent bar */
+        .american-bar {
+            background: repeating-linear-gradient(
+                90deg,
+                #D90429 0px,
+                #D90429 18px,
+                #FFFFFF 18px,
+                #FFFFFF 36px,
+                #0A2463 36px,
+                #0A2463 54px
+            );
+            height: 5px;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom radio/option styling */
+        .option-card {
+            transition: all 0.18s ease;
+        }
+        .option-card:hover {
+            border-color: #1E3A8A;
+            background-color: #F8FAFC;
+        }
+        .option-card.selected {
+            border-color: #0A2463;
+            background-color: #EFF6FF;
+            box-shadow: 0 0 0 2px rgba(10, 36, 99, 0.15);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top American Accent Bar -->
+    <div class="american-bar w-full"></div>
+
+    <!-- Main Header -->
+    <header class="bg-siaBlue text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchToStudentHome()">
+                <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center shadow-md shrink-0 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-siaRed"></div>
+                    <span class="font-black text-siaBlue text-lg tracking-tighter">SIA</span>
+                    <i class="fa-solid fa-star text-siaRed text-[8px] absolute bottom-1.5 right-1.5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 id="headerBrandTitle" class="font-extrabold text-lg sm:text-xl tracking-wide leading-tight">SAY IT AMERICAN</h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-siaRed text-white">Official Portal</span>
+                    </div>
+                    <p id="headerExamSubtitle" class="text-xs sm:text-sm text-blue-200 font-medium">A1 Beginner Final Written Examination</p>
+                </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="syncIndicator" class="hidden sm:flex items-center gap-1.5 text-xs bg-siaBlue-dark/60 px-3 py-1.5 rounded-full border border-blue-800/60 text-blue-200">
+                    <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="syncText">Connecting...</span>
+                </div>
+
+                <button id="btnAdminNav" onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
+                    <i class="fa-solid fa-user-shield text-siaRed"></i>
+                    <span>Teacher Admin</span>
+                </button>
+
+                <button id="btnExitAdmin" onclick="exitAdminMode()" class="hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-siaRed hover:bg-siaRed-hover text-white shadow transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Student View</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sticky Exam Progress & Timer Bar (Visible ONLY during active exam) -->
+        <div id="examStickyBar" class="hidden bg-white text-slate-900 border-b border-slate-200 shadow-sm">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 bg-siaBlue-light text-siaBlue px-3 py-1.5 rounded-xl font-bold text-sm">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span id="activeStudentName" class="truncate max-w-[140px] sm:max-w-[220px]">Student</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-semibold text-slate-600">
+                        Answered: <span id="answeredCount" class="text-siaBlue font-extrabold">0</span> / <span id="totalQuestionsCount">0</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Timer Box -->
+                    <div id="timerContainer" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 font-mono font-extrabold text-base sm:text-lg text-siaBlue">
+                        <i class="fa-regular fa-clock text-siaRed"></i>
+                        <span id="timerDisplay">75:00</span>
+                    </div>
+                    <button onclick="confirmEarlySubmit()" class="px-4 py-2 rounded-xl bg-siaRed hover:bg-siaRed-hover text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                        Submit Exam
+                    </button>
+                </div>
+            </div>
+            <!-- Progress Line -->
+            <div class="w-full h-1.5 bg-slate-100">
+                <div id="examProgressBar" class="h-full bg-gradient-to-r from-siaBlue to-siaRed transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: STUDENT LOGIN / WELCOME SCREEN                    -->
+        <!-- ========================================================= -->
+        <section id="viewStudentStart" class="max-w-2xl mx-auto fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+                <!-- Hero Banner -->
+                <div class="bg-gradient-to-br from-siaBlue via-siaBlue-mid to-siaBlue-dark p-6 sm:p-8 text-white relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/5"></div>
+                    <div class="absolute right-12 -bottom-10 w-28 h-28 rounded-full bg-siaRed/20"></div>
+                    
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-siaRed text-white text-xs font-bold uppercase tracking-wider mb-3 shadow">
+                        <i class="fa-solid fa-award"></i> Official Final Assessment
+                    </div>
+                    <h2 id="welcomeExamTitle" class="text-2xl sm:text-3xl font-black tracking-tight mb-2">
+                        A1 Beginner Final Written Examination
+                    </h2>
+                    <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                        Welcome to <strong class="text-white">Say It American</strong>. Please enter your details accurately below before starting your examination.
+                    </p>
+
+                    <!-- Exam Quick Stats -->
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-6 pt-5 border-t border-white/15">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
+                            <div class="text-xs text-blue-200 uppercase font-semibold">Duration</div>
+                            <div class="text-lg sm:text-xl font-extrabold mt-0.5"><span id="statDuration">75</span> Mins</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
+                            <div class="text-xs text-blue-200 uppercase font-semibold">Questions</div>
+                            <div class="text-lg sm:text-xl font-extrabold mt-0.5"><span id="statQuestions">62</span> Qs</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
+                            <div class="text-xs text-blue-200 uppercase font-semibold">Total Marks</div>
+                            <div class="text-lg sm:text-xl font-extrabold mt-0.5"><span id="statTotalMarks">70</span> Pts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Form -->
+                <form id="studentStartForm" onsubmit="handleStartExam(event)" class="p-6 sm:p-8 space-y-5">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                            Full Name <span class="text-siaRed">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="inputStudentName" required placeholder="e.g., Ahmed Mohamed Ali"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none text-slate-900 font-medium transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                                Phone / WhatsApp Number <span class="text-siaRed">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
+                                </span>
+                                <input type="tel" id="inputStudentPhone" required placeholder="e.g., 01012345678"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none text-slate-900 font-medium transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                                Group / Schedule <span class="text-slate-400 font-normal">(Optional)</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-users"></i>
+                                </span>
+                                <input type="text" id="inputStudentGroup" placeholder="e.g., Group A - 7 PM"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none text-slate-900 font-medium transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exam Rules Notice -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900 space-y-1.5">
+                        <div class="font-bold flex items-center gap-2 text-amber-950">
+                            <i class="fa-solid fa-circle-info text-amber-600"></i> Examination Instructions:
+                        </div>
+                        <ul class="list-disc list-inside space-y-1 text-amber-800 pl-1">
+                            <li>Once you click <strong>Start Examination</strong>, the countdown timer begins immediately.</li>
+                            <li>Answer all questions carefully. The exam will auto-submit if time expires.</li>
+                            <li>After submitting, your teacher will share your score with you.</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-siaRed hover:bg-siaRed-hover text-white font-extrabold text-base sm:text-lg shadow-lg shadow-siaRed/25 flex items-center justify-center gap-2.5 transition transform active:scale-[0.99]">
+                        <span>Start Examination Now</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: ACTIVE STUDENT EXAM PAPER                         -->
+        <!-- ========================================================= -->
+        <section id="viewStudentExam" class="hidden max-w-4xl mx-auto space-y-6 fade-in">
+            <!-- Section Filter / Quick Jump Pills -->
+            <div id="sectionPillsContainer" class="flex flex-wrap items-center gap-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2">Sections:</span>
+                <div id="sectionPills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Dynamic Questions Container -->
+            <div id="examQuestionsContainer" class="space-y-6"></div>
+
+            <!-- Bottom Submit Bar -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-bold text-slate-900">Ready to finish your exam?</h4>
+                    <p class="text-sm text-slate-500">Make sure you have reviewed all your answers before submitting.</p>
+                </div>
+                <button onclick="confirmEarlySubmit()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-siaBlue hover:bg-siaBlue-mid text-white font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Submit Final Answers</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: STUDENT RESULT & DETAILED REVIEW                  -->
+        <!-- ========================================================= -->
+        <section id="viewStudentDone" class="hidden max-w-xl mx-auto fade-in">
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-8 text-center space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl"><i class="fa-solid fa-circle-check"></i></div>
+                <h2 class="text-2xl font-black text-slate-900">Exam Submitted</h2>
+                <p class="text-slate-600 font-semibold">Well done, <span id="doneStudentName"></span>!</p>
+                <div id="doneOk" class="hidden space-y-1">
+                    <p class="text-sm text-slate-600">Your answers were received. Your teacher will share your score with you.</p>
+                    <p class="font-arabic text-sm text-slate-600" dir="rtl">تم استلام إجاباتك. المدرس هيبلغك بالنتيجة.</p>
+                </div>
+                <div id="doneFail" class="hidden space-y-3">
+                    <p class="text-sm font-bold text-siaRed">Your answers were NOT saved yet. Check your internet and press the button. Do not close this page!</p>
+                    <p class="font-arabic text-sm font-bold text-siaRed" dir="rtl">الإجابات لسه ماتسجلتش. اتأكد من النت واضغط الزرار. ماتقفلش الصفحة!</p>
+                    <button onclick="sendPendingSubmission()" class="px-6 py-3 rounded-2xl bg-siaRed text-white font-extrabold text-sm">Try again / حاول تاني</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="viewStudentResult" class="hidden max-w-4xl mx-auto space-y-6 fade-in">
+            <!-- Score Summary Card -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div id="resultBannerHeader" class="bg-siaBlue text-white p-6 sm:p-8 text-center relative">
+                    <div id="resultStatusBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500 text-white mb-3 shadow">
+                        <i class="fa-solid fa-circle-check"></i> PASSED
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black" id="resStudentName">Student Name</h2>
+                    <p class="text-blue-200 text-sm mt-1" id="resExamMeta">A1 Beginner Final Written Examination</p>
+
+                    <!-- Score Circle / Metrics -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto mt-6">
+                        <div class="bg-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <div class="text-xs text-blue-200 uppercase font-semibold">MCQ Score</div>
+                            <div class="text-2xl font-black mt-0.5"><span id="resAutoScore">0</span> / <span id="resAutoMax">60</span></div>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <div class="text-xs text-blue-200 uppercase font-semibold">MCQ Percentage</div>
+                            <div class="text-2xl font-black mt-0.5" id="resPercentage">0%</div>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <div class="text-xs text-blue-200 uppercase font-semibold">Time Taken</div>
+                            <div class="text-2xl font-black mt-0.5" id="resTimeTaken">00:00</div>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <div class="text-xs text-blue-200 uppercase font-semibold">Writing (Q61–62)</div>
+                            <div class="text-sm font-bold mt-1.5 text-amber-300" id="resWritingNote">Pending (0 / 10)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons (WhatsApp Share & Copy) -->
+                <div class="p-6 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="shareResultWhatsApp()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2.5 transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Send Result via WhatsApp</span>
+                    </button>
+                    <button onclick="copyResultSummary()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy Formatted Report</span>
+                    </button>
+                </div>
+
+                <!-- Section Breakdown -->
+                <div class="p-6 sm:p-8">
+                    <h3 class="font-extrabold text-lg text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-siaBlue"></i> Performance by Section
+                    </h3>
+                    <div id="resSectionBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+            </div>
+
+            <!-- Detailed Answer Key Review -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="font-extrabold text-lg sm:text-xl text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-siaRed"></i> Detailed Answer Review
+                    </h3>
+                    <span class="text-xs font-semibold text-slate-500">Review your answers below</span>
+                </div>
+                <div id="resDetailedReview" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: ADMIN / TEACHER DASHBOARD (PIN-PROTECTED)         -->
+        <!-- ========================================================= -->
+        <section id="viewAdminDashboard" class="hidden space-y-6 fade-in">
+            <!-- Admin Header Banner -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-siaBlue-light text-siaBlue text-xs font-bold mb-1">
+                        <i class="fa-solid fa-shield-halved"></i> Teacher Control Panel
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900">Say It American — Exam Management</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Edit questions, monitor live student submissions, grade writing tasks, and export reports.</p>
+                </div>
+
+                <!-- Admin Navigation Tabs -->
+                <div class="flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                    <button onclick="switchAdminTab('results')" id="tabBtnResults" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-siaBlue text-white shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-square-poll-vertical"></i>
+                        <span>Results (<span id="adminResultsBadge">0</span>)</span>
+                    </button>
+                    <button onclick="switchAdminTab('questions')" id="tabBtnQuestions" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Questions (<span id="adminQuestionsBadge">0</span>)</span>
+                    </button>
+                    <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition flex items-center gap-2">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ------------------------------------------------------- -->
+            <!-- ADMIN TAB 1: LIVE RESULTS & ANALYTICS                   -->
+            <!-- ------------------------------------------------------- -->
+            <div id="adminTabResults" class="space-y-6">
+                <!-- Analytics Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold uppercase text-slate-400">Total Submissions</div>
+                        <div id="kpiTotalStudents" class="text-2xl sm:text-3xl font-black text-siaBlue mt-1">0</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold uppercase text-slate-400">Average Score</div>
+                        <div id="kpiAvgScore" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0%</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold uppercase text-slate-400">Pass Rate</div>
+                        <div id="kpiPassRate" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">0%</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold uppercase text-slate-400">Needs Writing Grade</div>
+                        <div id="kpiPendingWriting" class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">0</div>
+                    </div>
+                </div>
+
+                <!-- Search & Export Bar -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <div class="relative flex-1 max-w-md">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="searchSubmissionsInput" oninput="renderAdminSubmissions()" placeholder="Search by student name, phone, or group..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-siaBlue outline-none">
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="exportResultsCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-file-excel"></i>
+                            <span>Export Excel / CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submissions Table -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold uppercase text-slate-500">
+                                    <th class="py-3.5 px-4">Student</th>
+                                    <th class="py-3.5 px-4">Group</th>
+                                    <th class="py-3.5 px-4">Auto Score</th>
+                                    <th class="py-3.5 px-4">Writing</th>
+                                    <th class="py-3.5 px-4">Final %</th>
+                                    <th class="py-3.5 px-4">Status</th>
+                                    <th class="py-3.5 px-4">Date</th>
+                                    <th class="py-3.5 px-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminSubmissionsTableBody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="emptySubmissionsState" class="hidden p-10 text-center text-slate-400">
+                        <i class="fa-regular fa-folder-open text-4xl mb-2"></i>
+                        <p class="font-semibold text-slate-600">No student submissions found yet.</p>
+                        <p class="text-xs mt-1">Once students complete the exam, their scores will appear here automatically.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ------------------------------------------------------- -->
+            <!-- ADMIN TAB 2: EASY QUESTION EDITOR (CRUD)                -->
+            <!-- ------------------------------------------------------- -->
+            <div id="adminTabQuestions" class="hidden space-y-5">
+                <!-- Top Action Bar -->
+                <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Exam Question Bank</h3>
+                        <p class="text-xs text-slate-500">Add, edit, reorder, or delete questions. Click <strong>Save & Publish</strong> to push updates live to students.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openQuestionModal()" class="px-4 py-2.5 rounded-xl bg-siaBlue hover:bg-siaBlue-mid text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add New Question</span>
+                        </button>
+                        <button id="btnPublishQuestions" onclick="saveExamConfigToCloud()" class="px-5 py-2.5 rounded-xl bg-siaRed hover:bg-siaRed-hover text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center gap-2 transition">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Save & Publish Changes</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter by Section in Admin -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500">Filter Section:</span>
+                    <select id="adminSectionFilter" onchange="renderAdminQuestionsList()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 outline-none">
+                        <option value="ALL">All Sections</option>
+                    </select>
+                    <div id="renameSectionWrap" class="hidden flex items-center gap-2 mt-2 sm:mt-0 sm:ml-2 w-full sm:w-auto">
+                        <input type="text" id="renameSectionInput" placeholder="New section name"
+                            class="flex-1 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold outline-none focus:border-siaBlue">
+                        <button type="button" onclick="renameCurrentSection()" class="px-3 py-1.5 rounded-xl bg-siaBlue text-white text-xs font-bold whitespace-nowrap">Rename section</button>
+                    </div>
+                </div>
+
+                <!-- Editable Questions List -->
+                <div id="adminQuestionsList" class="space-y-3"></div>
+            </div>
+
+            <!-- ------------------------------------------------------- -->
+            <!-- ADMIN TAB 3: EXAM SETTINGS & BACKUP                     -->
+            <!-- ------------------------------------------------------- -->
+            <div id="adminTabSettings" class="hidden max-w-3xl space-y-6">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+                    <h3 class="font-extrabold text-lg text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-gear text-siaBlue"></i> General Exam Configuration
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Academy Brand Name</label>
+                            <input type="text" id="setBrandName" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-siaBlue outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Exam Title</label>
+                            <input type="text" id="setExamTitle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-siaBlue outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Duration (Minutes)</label>
+                            <input type="number" id="setDuration" min="5" max="240" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-siaBlue outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Passing Score (%)</label>
+                            <input type="number" id="setPassScore" min="1" max="100" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-siaBlue outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Reading Comprehension Passage Text ("Meet Daniel")</label>
+                        <p class="text-xs text-slate-400 mb-1.5">This passage is automatically displayed above all questions in the "Reading Comprehension" section.</p>
+                        <textarea id="setReadingPassage" rows="6" class="w-full p-3.5 rounded-xl border border-slate-300 text-sm leading-relaxed focus:border-siaBlue outline-none"></textarea>
+                    </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Reading Comprehension Passage Text</label>
+                        <p class="text-xs text-slate-400 mb-1.5">This passage is automatically displayed above all questions in the "Reading Comprehension" section.</p>
+                        <textarea id="setReadingPassage" rows="5" class="w-full p-3.5 rounded-xl border border-slate-300 text-sm leading-relaxed focus:border-siaBlue outline-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="applyAndSaveSettings()" class="px-6 py-3 rounded-2xl bg-siaBlue hover:bg-siaBlue-mid text-white font-extrabold text-sm shadow-md flex items-center gap-2 transition">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Save & Publish Settings</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Backup & Reset Card -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+                    <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-database text-siaRed"></i> Backup & Default Reset
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-500">Download a backup JSON file of your exam questions or restore the default A1 Beginner Final Exam template.</p>
+                    
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <button onclick="exportExamJSON()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-download"></i> Export Exam JSON
+                        </button>
+                        <label class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition">
+                            <i class="fa-solid fa-upload"></i> Import Exam JSON
+                            <input type="file" accept=".json" onchange="importExamJSON(event)" class="hidden">
+                        </label>
+                        <button onclick="openConfirmModal('Reset All Questions to Default?', 'This will replace your current question bank with the original A1 Beginner Final Exam questions.', resetToDefaultExam)" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-siaRed border border-rose-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-rotate-left"></i> Reset to Default Exam
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-5 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>
+                <strong class="text-siaBlue">SAY IT AMERICAN</strong> &copy; <span id="footerYear">2026</span>. All Rights Reserved.
+            </div>
+            <div class="flex items-center gap-4">
+                <span>A1 Beginner Final Assessment System</span>
+                <button onclick="openAdminModal()" class="text-siaBlue hover:underline font-semibold">Teacher Login</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODALS (NO BROWSER ALERT/CONFIRM USED ANYWHERE)           -->
+    <!-- ========================================================= -->
+
+    <!-- 1. Admin PIN Login Modal -->
+    <div id="adminPinModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-slate-200 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-siaBlue-light text-siaBlue flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <button onclick="closeModal('adminPinModal')" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <h3 class="text-xl font-black text-slate-900">Teacher Admin Access</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Sign in with your teacher email and password to manage questions and view student grades.</p>
+            
+            <form onsubmit="verifyAdminPin(event)" class="mt-5 space-y-4">
+                <div>
+                    <input type="email" id="adminEmailInput" required placeholder="Teacher email" autocomplete="username"
+                        class="w-full mb-3 text-center font-semibold py-3 rounded-2xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none">
+                    <input type="password" id="adminPinInput" autocomplete="current-password" required placeholder="Enter Password"
+                        class="w-full text-center tracking-wider font-mono text-xl font-black py-3 rounded-2xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none">
+                    <p class="text-[11px] text-center text-slate-400 mt-2">Protected Teacher Portal</p>
+                </div>
+                <div id="pinErrorMsg" class="hidden text-xs font-bold text-siaRed text-center">Incorrect password. Please try again.</div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-siaBlue hover:bg-siaBlue-mid text-white font-extrabold text-sm shadow-md transition">
+                    Unlock Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Add / Edit Question Modal -->
+    <div id="questionEditorModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 my-8 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-5">
+                <h3 id="qModalTitle" class="text-lg sm:text-xl font-black text-slate-900">Add / Edit Question</h3>
+                <button onclick="closeModal('questionEditorModal')" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="questionForm" onsubmit="saveQuestionFromModal(event)" class="space-y-4">
+                <input type="hidden" id="editQuestionIndex" value="-1">
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Section / Category</label>
+                        <input type="text" id="qSectionInput" list="sectionSuggestions" required placeholder="e.g., PART 1 – PERSONAL INFORMATION..."
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-siaBlue outline-none">
+                        <datalist id="sectionSuggestions">
+                            <option value="PART 1 – PERSONAL INFORMATION, FAMILY & DAILY ROUTINES">
+                            <option value="PART 2 – HOBBIES, PRESENT CONTINUOUS, CLOTHES & HOME">
+                            <option value="PART 3 – PLACES IN TOWN, ABILITIES & FUNCTIONAL ENGLISH">
+                            <option value="PART 4 – TRAVEL, PAST SIMPLE & VOCABULARY IN CONTEXT">
+                            <option value="PART 5 – SHOPPING, PRICES & EVERYDAY SITUATIONS">
+                            <option value="PART 6 – PICTURE-BASED QUESTIONS">
+                            <option value="PART 7 – READING COMPREHENSION">
+                            <option value="PART 8 – WRITING">
+                        </datalist>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Points</label>
+                        <input type="number" id="qPointsInput" min="1" max="50" value="1" required
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:border-siaBlue outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Question Type</label>
+                    <select id="qTypeInput" onchange="toggleQuestionTypeFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:border-siaBlue outline-none">
+                        <option value="mcq">Multiple Choice (4 Options)</option>
+                        <option value="tf">True / False</option>
+                        <option value="fill">Fill-in-the-Blank (Exact Text Match)</option>
+                        <option value="writing">Writing Task (Teacher Graded)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Question Prompt / Text</label>
+                    <textarea id="qPromptInput" rows="2" required placeholder="Enter the question here..."
+                        class="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-medium focus:border-siaBlue outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Image (optional)</label>
+                    <input type="file" id="qImageFile" accept="image/*" onchange="handleQuestionImage(event)"
+                        class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-siaBlue file:text-white file:font-bold">
+                    <div id="qImagePreviewWrap" class="hidden mt-2 flex items-center gap-3">
+                        <img id="qImagePreview" alt="" class="max-h-32 rounded-xl border border-slate-200">
+                        <button type="button" onclick="removeQuestionImage()" class="text-xs font-bold text-siaRed">Remove image</button>
+                    </div>
+                </div>
+
+                <!-- MCQ Options Area -->
+                <div id="mcqFieldsArea" class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <label class="block text-xs font-bold uppercase text-slate-600">Options & Correct Answer</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="mcqCorrectRadio" value="0" checked class="w-4 h-4 accent-siaBlue">
+                            <input type="text" id="mcqOpt0" placeholder="Option A" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="mcqCorrectRadio" value="1" class="w-4 h-4 accent-siaBlue">
+                            <input type="text" id="mcqOpt1" placeholder="Option B" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="mcqCorrectRadio" value="2" class="w-4 h-4 accent-siaBlue">
+                            <input type="text" id="mcqOpt2" placeholder="Option C" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="mcqCorrectRadio" value="3" class="w-4 h-4 accent-siaBlue">
+                            <input type="text" id="mcqOpt3" placeholder="Option D" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500">Select the radio circle next to the correct answer.</p>
+                </div>
+
+                <!-- True/False Area -->
+                <div id="tfFieldsArea" class="hidden bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-2">Correct Statement Value</label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer font-bold text-sm">
+                            <input type="radio" name="tfCorrectRadio" value="True" checked class="w-4 h-4 accent-siaBlue"> True
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer font-bold text-sm">
+                            <input type="radio" name="tfCorrectRadio" value="False" class="w-4 h-4 accent-siaBlue"> False
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Fill in the blank Area -->
+                <div id="fillFieldsArea" class="hidden bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Accepted Correct Answer(s)</label>
+                    <input type="text" id="fillCorrectInput" placeholder="e.g., am / 'm (separate multiple valid answers with | )"
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                    <p class="text-[11px] text-slate-500 mt-1">Case-insensitive. Use <code class="bg-slate-200 px-1 rounded">|</code> to allow alternatives (e.g., <code class="bg-slate-200 px-1 rounded">doesn't|does not</code>).</p>
+                </div>
+
+                <!-- Writing Info Area -->
+                <div id="writingFieldsArea" class="hidden bg-amber-50 p-4 rounded-2xl border border-amber-200 text-xs text-amber-900">
+                    <strong>Writing Task:</strong> Students will see a multi-line text box. You can review their paragraph and assign their writing points inside the <strong>Results</strong> tab.
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('questionEditorModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-siaBlue hover:bg-siaBlue-mid text-white text-sm font-extrabold shadow">
+                        Save Question
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Student Submission Detail & Writing Grading Modal (Admin) -->
+    <div id="submissionDetailModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 my-8 max-h-[90vh] flex flex-col fade-in">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4 shrink-0">
+                <div>
+                    <h3 id="subModalStudentName" class="text-xl font-black text-slate-900">Student Name</h3>
+                    <p id="subModalMeta" class="text-xs text-slate-500 mt-0.5">Phone • Group • Date</p>
+                </div>
+                <button onclick="closeModal('submissionDetailModal')" class="text-slate-400 hover:text-slate-700 p-1.5">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div id="subModalBody" class="overflow-y-auto py-4 space-y-4 flex-1 pr-1">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div class="border-t border-slate-200 pt-4 flex items-center justify-between shrink-0">
+                <div class="text-sm font-bold text-slate-700">
+                    Total Score: <span id="subModalTotalScore" class="text-siaBlue font-black text-lg">0 / 0</span>
+                </div>
+                <button onclick="closeModal('submissionDetailModal')" class="px-5 py-2.5 rounded-xl bg-siaBlue text-white text-sm font-bold">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Custom Confirmation Modal (Replaces window.confirm) -->
+    <div id="customConfirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-siaRed-light text-siaRed flex items-center justify-center text-xl mx-auto mb-3">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirmModalTitle" class="text-lg font-black text-slate-900">Are you sure?</h3>
+            <p id="confirmModalMessage" class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Please confirm this action.</p>
+            <div class="grid grid-cols-2 gap-3 mt-6">
+                <button onclick="closeModal('customConfirmModal')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">
+                    Cancel
+                </button>
+                <button id="confirmModalActionBtn" class="py-2.5 rounded-xl bg-siaRed hover:bg-siaRed-hover text-white text-sm font-extrabold shadow">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-2xl border border-slate-700 transition-all">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toastMessage">Saved successfully!</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FIREBASE & APPLICATION LOGIC                              -->
+    <!-- ========================================================= -->
+    <script>
+        // ===== ضع إعدادات Firebase هنا =====
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDwplz2ie-E7E2xM51_v6fZ0Rsjtqa1Eqs",
+            authDomain: "sia-beginner-final-exam.firebaseapp.com",
+            projectId: "sia-beginner-final-exam",
+            storageBucket: "sia-beginner-final-exam.firebasestorage.app",
+            messagingSenderId: "904089045637",
+            appId: "1:904089045637:web:a6b4d47358272df04537ec"
+        };
+        window.__firebase_config = FIREBASE_CONFIG.apiKey ? JSON.stringify(FIREBASE_CONFIG) : "";
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // -----------------------------------------------------------
+        // 1. DEFAULT EXAM DATA (EXACT 62 QUESTIONS / 70 MARKS)
+        // -----------------------------------------------------------
+        const DEFAULT_EXAM_CONFIG = {
+            brandName: "SAY IT AMERICAN",
+            examTitle: "A1 – BEGINNER FINAL WRITTEN EXAMINATION",
+            durationMinutes: 75,
+            passScore: 60,
+            readingPassageTitle: "Reading Passage",
+            readingPassage: "",
+            questions: []
+        };
+
+        // -----------------------------------------------------------
+        // 2. APPLICATION STATE & FIREBASE SETUP
+        // -----------------------------------------------------------
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'say-it-american-a1-final';
+        let isCloudReady = false;
+
+        let examConfig = JSON.parse(JSON.stringify(DEFAULT_EXAM_CONFIG));
+        let submissionsList = [];
+        let isAdminLoggedIn = false;
+
+        // Active Exam Session State
+        let activeStudent = { name: "", phone: "", group: "" };
+        let studentAnswers = {};
+        let timerInterval = null;
+        let remainingSeconds = 75 * 60;
+        let examStartTime = null;
+        let lastResultReportText = "";
+
+        let isTeacher = false;
+        let examKeyMap = {};
+        let keyLoaded = false;
+        const gradingInFlight = new Set();
+        const dataPath = (...p) => ['artifacts', appId, 'public', 'data', ...p];
+
+        // Initialize Firebase safely (students always sign in anonymously)
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    updateSyncStatus(false, "Not configured");
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                await signInAnonymously(auth);
+                currentUser = auth.currentUser;
+                if (!currentUser) {
+                    updateSyncStatus(false, "Auth Pending");
+                    return;
+                }
+                isCloudReady = true;
+                updateSyncStatus(true, "Cloud Synced");
+                subscribeToExamConfig();
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                updateSyncStatus(false, "Connection error");
+            }
+        }
+
+        function updateSyncStatus(connected, label) {
+            const dot = document.getElementById('syncDot');
+            const text = document.getElementById('syncText');
+            if (!dot || !text) return;
+            text.textContent = label;
+            dot.className = connected
+                ? "w-2 h-2 rounded-full bg-emerald-400"
+                : "w-2 h-2 rounded-full bg-amber-400";
+        }
+
+        // Correct answers live in a separate teacher-only document (examKey/key)
+        function applyKeyToConfig() {
+            examConfig.questions.forEach(q => {
+                if (examKeyMap[q.id] !== undefined) q.correctAnswer = examKeyMap[q.id];
+            });
+        }
+
+        function subscribeToExamConfig() {
+            if (!db || !currentUser) return;
+            const configDocRef = doc(db, ...dataPath('examConfig', 'activeExamA1_v2'));
+            onSnapshot(configDocRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const data = snapshot.data();
+                    delete data.adminPin;
+                    examConfig = {
+                        ...DEFAULT_EXAM_CONFIG,
+                        ...data,
+                        questions: Array.isArray(data.questions) ? data.questions : []
+                    };
+                    if (isTeacher) applyKeyToConfig();
+                }
+                refreshUIWithExamConfig();
+                gradePendingSubmissions();
+            }, (error) => {
+                console.error("Config snapshot error:", error);
+            });
+        }
+
+        function subscribeToExamKey() {
+            if (!db || !isTeacher) return;
+            onSnapshot(doc(db, ...dataPath('examKey', 'key')), (snap) => {
+                examKeyMap = snap.exists() ? (snap.data().answers || {}) : {};
+                keyLoaded = true;
+                applyKeyToConfig();
+                refreshUIWithExamConfig();
+                gradePendingSubmissions();
+            }, (error) => console.error("Key snapshot error:", error));
+        }
+
+        function subscribeToSubmissions() {
+            if (!db || !isTeacher) return;
+            const subsColRef = collection(db, ...dataPath('submissions'));
+            onSnapshot(subsColRef, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ docId: docSnap.id, ...docSnap.data() });
+                });
+                items.sort((a, b) => (b.submittedAtMs || 0) - (a.submittedAtMs || 0));
+                submissionsList = items;
+                document.getElementById('adminResultsBadge').textContent = submissionsList.length;
+                gradePendingSubmissions();
+                if (isAdminLoggedIn) renderAdminSubmissions();
+            }, (error) => {
+                console.error("Submissions snapshot error:", error);
+            });
+        }
+
+        // Auto-grading happens on the teacher's side, using the private answer key
+        function gradeSubmissionLocal(sub) {
+            const answers = sub.answers || {};
+            let autoEarned = 0, autoPossible = 0, writingPossible = 0, hasWriting = false;
+            const detailedReview = [];
+            examConfig.questions.forEach((q) => {
+                const sec = q.section || "General";
+                const rawAns = String(answers[q.id] || "").trim();
+                const pointsQ = Number(q.points) || 1;
+                if (q.type === 'writing') {
+                    hasWriting = true;
+                    writingPossible += pointsQ;
+                    detailedReview.push({ id: q.id, section: sec, type: 'writing', prompt: q.prompt,
+                        studentAnswer: rawAns || "(No response written)", correctAnswer: "Pending Teacher Grading",
+                        isCorrect: null, pointsEarned: 0, pointsPossible: pointsQ });
+                } else {
+                    autoPossible += pointsQ;
+                    let isCorrect = false;
+                    if (q.type === 'fill') {
+                        const accepted = String(q.correctAnswer || "").split('|').map(s => s.trim().toLowerCase()).filter(Boolean);
+                        isCorrect = accepted.includes(rawAns.toLowerCase());
+                    } else {
+                        isCorrect = rawAns.toLowerCase() === String(q.correctAnswer || "").trim().toLowerCase();
+                    }
+                    const pts = isCorrect ? pointsQ : 0;
+                    autoEarned += pts;
+                    detailedReview.push({ id: q.id, section: sec, type: q.type, prompt: q.prompt,
+                        studentAnswer: rawAns || "(Not answered)", correctAnswer: String(q.correctAnswer || "").split('|')[0],
+                        isCorrect, pointsEarned: pts, pointsPossible: pointsQ });
+                }
+            });
+            const percentage = autoPossible > 0 ? Math.round((autoEarned / autoPossible) * 100) : 0;
+            return { autoEarned, autoPossible, writingEarned: 0, writingPossible, hasWriting,
+                writingGraded: !hasWriting, percentage, passed: percentage >= (examConfig.passScore || 60),
+                detailedReview, graded: true };
+        }
+
+        function gradePendingSubmissions() {
+            if (!isTeacher || !keyLoaded || !examConfig.questions.length) return;
+            let changed = false;
+            submissionsList.forEach((item) => {
+                if (item.graded === true || gradingInFlight.has(item.docId)) return;
+                const g = gradeSubmissionLocal(item);
+                Object.assign(item, g);
+                gradingInFlight.add(item.docId);
+                changed = true;
+                updateDoc(doc(db, ...dataPath('submissions', item.docId)), g)
+                    .catch((e) => { console.error("Grading save error:", e); gradingInFlight.delete(item.docId); });
+            });
+            if (changed && isAdminLoggedIn) renderAdminSubmissions();
+        }
+
+        // -----------------------------------------------------------
+        // 3. UI SYNC & NAVIGATION
+        // -----------------------------------------------------------
+        function getTotalExamMarks() {
+            return examConfig.questions.reduce((sum, q) => sum + (Number(q.points) || 1), 0);
+        }
+
+        // Keep questions grouped by section (stable), so numbering 1,2,3... always follows the order students see
+        function groupQuestionsBySection(list) {
+            const order = [];
+            const buckets = new Map();
+            list.forEach((q) => {
+                const sec = q.section || "General Questions";
+                if (!buckets.has(sec)) { buckets.set(sec, []); order.push(sec); }
+                buckets.get(sec).push(q);
+            });
+            return order.flatMap((sec) => buckets.get(sec));
+        }
+
+        function refreshUIWithExamConfig() {
+            examConfig.questions = groupQuestionsBySection(examConfig.questions || []);
+            document.getElementById('headerBrandTitle').textContent = examConfig.brandName || "SAY IT AMERICAN";
+            document.getElementById('headerExamSubtitle').textContent = examConfig.examTitle || "A1 – BEGINNER FINAL WRITTEN EXAMINATION";
+            document.getElementById('welcomeExamTitle').textContent = examConfig.examTitle || "A1 – BEGINNER FINAL WRITTEN EXAMINATION";
+            document.getElementById('statDuration').textContent = examConfig.durationMinutes || 75;
+            document.getElementById('statQuestions').textContent = examConfig.questions.length;
+            const totalMarksEl = document.getElementById('statTotalMarks');
+            if (totalMarksEl) totalMarksEl.textContent = getTotalExamMarks();
+            document.getElementById('adminQuestionsBadge').textContent = examConfig.questions.length;
+
+            // Populate Settings tab fields
+            document.getElementById('setBrandName').value = examConfig.brandName || "";
+            document.getElementById('setExamTitle').value = examConfig.examTitle || "";
+            document.getElementById('setDuration').value = examConfig.durationMinutes || 75;
+            document.getElementById('setPassScore').value = examConfig.passScore || 60;
+            document.getElementById('setReadingPassage').value = examConfig.readingPassage || "";
+
+            if (isAdminLoggedIn) {
+                populateAdminSectionFilter();
+                renderAdminQuestionsList();
+            }
+        }
+
+        window.switchToStudentHome = function() {
+            if (timerInterval) return; // Prevent accidental exit mid-exam
+            document.getElementById('btnAdminNav').classList.remove('hidden');
+            document.getElementById('btnExitAdmin').classList.add('hidden');
+            document.getElementById('viewAdminDashboard').classList.add('hidden');
+            document.getElementById('viewStudentExam').classList.add('hidden');
+            document.getElementById('viewStudentResult').classList.add('hidden');
+            document.getElementById('viewStudentDone').classList.add('hidden');
+            document.getElementById('viewStudentStart').classList.remove('hidden');
+        };
+
+        // -----------------------------------------------------------
+        // 4. STUDENT EXAM FLOW & TIMER
+        // -----------------------------------------------------------
+        window.handleStartExam = function(e) {
+            e.preventDefault();
+            if (!examConfig.questions || !examConfig.questions.length) {
+                showToast("The exam is not available yet. Please try again later.", "error");
+                return;
+            }
+            const name = document.getElementById('inputStudentName').value.trim();
+            const phone = document.getElementById('inputStudentPhone').value.trim();
+            const group = document.getElementById('inputStudentGroup').value.trim();
+
+            if (!name || !phone) {
+                showToast("Please enter your full name and phone number.", "error");
+                return;
+            }
+
+            activeStudent = { name, phone, group: group || "General" };
+            studentAnswers = {};
+            remainingSeconds = (parseInt(examConfig.durationMinutes, 10) || 75) * 60;
+            examStartTime = Date.now();
+
+            // Update sticky header
+            document.getElementById('activeStudentName').textContent = activeStudent.name;
+            document.getElementById('totalQuestionsCount').textContent = examConfig.questions.length;
+            updateExamProgress();
+
+            // Render Exam Paper
+            renderExamPaper();
+
+            // Switch Views
+            document.getElementById('viewStudentStart').classList.add('hidden');
+            document.getElementById('viewStudentResult').classList.add('hidden');
+            document.getElementById('viewAdminDashboard').classList.add('hidden');
+            document.getElementById('viewStudentExam').classList.remove('hidden');
+            document.getElementById('examStickyBar').classList.remove('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            startCountdownTimer();
+        };
+
+        function startCountdownTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    showToast("Time is up! Submitting your exam automatically...", "warning");
+                    submitExamNow(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
+            const secs = Math.max(0, remainingSeconds) % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const displayEl = document.getElementById('timerDisplay');
+            const containerEl = document.getElementById('timerContainer');
+            displayEl.textContent = formatted;
+
+            if (remainingSeconds <= 300) {
+                containerEl.classList.remove('bg-slate-100', 'text-siaBlue', 'border-slate-200');
+                containerEl.classList.add('bg-siaRed-light', 'text-siaRed', 'border-siaRed', 'animate-pulse');
+            } else {
+                containerEl.classList.add('bg-slate-100', 'text-siaBlue', 'border-slate-200');
+                containerEl.classList.remove('bg-siaRed-light', 'text-siaRed', 'border-siaRed', 'animate-pulse');
+            }
+        }
+
+        function renderExamPaper() {
+            renderExamPaperBase();
+            loadQuestionImages();
+        }
+
+        function renderExamPaperBase() {
+            const container = document.getElementById('examQuestionsContainer');
+            const pillsContainer = document.getElementById('sectionPills');
+            container.innerHTML = '';
+            pillsContainer.innerHTML = '';
+
+            // Group questions by section while preserving order
+            const sectionsMap = new Map();
+            examConfig.questions.forEach((q, idx) => {
+                const sec = q.section || "General Questions";
+                if (!sectionsMap.has(sec)) sectionsMap.set(sec, []);
+                sectionsMap.get(sec).push({ ...q, globalIndex: idx });
+            });
+
+            let secCounter = 0;
+            sectionsMap.forEach((questionsInSec, sectionTitle) => {
+                secCounter++;
+                const secId = `exam-sec-${secCounter}`;
+
+                // Section Pill
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 hover:bg-siaBlue hover:text-white text-slate-700 transition';
+                pill.textContent = sectionTitle.split(':')[0];
+                pill.onclick = () => {
+                    document.getElementById(secId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                };
+                pillsContainer.appendChild(pill);
+
+                // Section Wrapper
+                const secCard = document.createElement('div');
+                secCard.id = secId;
+                secCard.className = 'bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-32';
+
+                // Section Header
+                const secTotalMarks = questionsInSec.reduce((acc, q) => acc + (Number(q.points) || 1), 0);
+                let headerHTML = `
+                    <div class="bg-siaBlue text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-sm sm:text-lg">${escapeHTML(sectionTitle)}</h3>
+                        <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">${questionsInSec.length} Qs | ${secTotalMarks} Marks</span>
+                    </div>
+                `;
+
+                // If Reading Comprehension section, inject "Meet Daniel" Reading Passage box
+                if (sectionTitle.toLowerCase().includes('reading') && examConfig.readingPassage) {
+                    headerHTML += `
+                        <div class="bg-blue-50/80 border-b border-blue-100 p-5 sm:p-6">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-siaBlue mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-book-open text-siaRed"></i> Read the following text carefully:
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-blue-200/80 shadow-xs space-y-2.5">
+                                <h4 class="font-black text-lg text-siaBlue border-b border-slate-100 pb-2">${escapeHTML(examConfig.readingPassageTitle || "Meet Daniel")}</h4>
+                                <div class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium whitespace-pre-line">${escapeHTML(examConfig.readingPassage)}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const bodyDiv = document.createElement('div');
+                bodyDiv.className = 'p-5 sm:p-6 divide-y divide-slate-100 space-y-6';
+
+                questionsInSec.forEach((q, localIdx) => {
+                    const qDiv = document.createElement('div');
+                    qDiv.className = localIdx === 0 ? '' : 'pt-6';
+
+                    const qNum = q.globalIndex + 1;
+                    const ptsLabel = q.points === 1 ? '1 Mark' : `${q.points} Marks`;
+
+                    // Optional Scene Box for Part 6 Picture-Based Questions
+                    const sceneHTML = q.scene ? `
+                        <div class="mt-2.5 mb-3 p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200/80 flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-siaBlue text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-regular fa-image text-sm"></i>
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-800">
+                                <span class="font-extrabold uppercase tracking-wider text-siaBlue block text-[11px] mb-0.5">Scene Description</span>
+                                <span class="font-medium leading-relaxed">${escapeHTML(q.scene)}</span>
+                            </div>
+                        </div>
+                    ` : '';
+
+                    let inputHTML = '';
+                    if (q.type === 'mcq' && Array.isArray(q.options)) {
+                        const letters = ['A', 'B', 'C', 'D'];
+                        inputHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">` +
+                            q.options.map((opt, optIdx) => `
+                                <label id="opt-card-${q.id}-${optIdx}" class="option-card flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 cursor-pointer select-none">
+                                    <input type="radio" name="ans_${q.id}" value="${escapeHTML(opt)}" class="hidden"
+                                        onchange="recordStudentAnswer('${q.id}', this.value, ${optIdx}, ${q.options.length})">
+                                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-siaBlue font-extrabold text-xs flex items-center justify-center shrink-0">
+                                        ${letters[optIdx] || optIdx + 1}
+                                    </span>
+                                    <span class="text-sm font-semibold text-slate-800">${escapeHTML(opt)}</span>
+                                </label>
+                            `).join('') + `</div>`;
+                    } else if (q.type === 'tf') {
+                        inputHTML = `<div class="grid grid-cols-2 gap-3 max-w-md mt-3">` +
+                            ['True', 'False'].map((val, optIdx) => `
+                                <label id="opt-card-${q.id}-${optIdx}" class="option-card flex items-center justify-center gap-2.5 p-3.5 rounded-2xl border-2 border-slate-200 cursor-pointer select-none font-bold text-sm">
+                                    <input type="radio" name="ans_${q.id}" value="${val}" class="hidden"
+                                        onchange="recordStudentAnswer('${q.id}', this.value, ${optIdx}, 2)">
+                                    <i class="fa-solid ${val === 'True' ? 'fa-check text-emerald-600' : 'fa-xmark text-siaRed'}"></i>
+                                    <span>${val}</span>
+                                </label>
+                            `).join('') + `</div>`;
+                    } else if (q.type === 'fill') {
+                        inputHTML = `
+                            <div class="mt-3 max-w-md">
+                                <input type="text" placeholder="Type your answer here..."
+                                    oninput="recordTextAnswer('${q.id}', this.value)"
+                                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-siaBlue outline-none text-sm font-semibold text-slate-900">
+                            </div>
+                        `;
+                    } else if (q.type === 'writing') {
+                        inputHTML = `
+                            <div class="mt-3 space-y-2">
+                                <textarea rows="7" placeholder="${escapeHTML(q.placeholder || 'Write your response clearly in English (60–80 words)...')}"
+                                    oninput="recordWritingAnswer('${q.id}', this.value)"
+                                    class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-siaBlue outline-none text-sm leading-relaxed text-slate-900"></textarea>
+                                <div class="flex items-center justify-between text-xs px-1">
+                                    <span class="text-slate-500 font-medium">Recommended length: <strong>60–80 words</strong></span>
+                                    <span id="wordCount_${q.id}" class="font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">0 words</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    qDiv.innerHTML = `
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-start gap-3 flex-1">
+                                <span class="w-7 h-7 rounded-xl bg-siaBlue-light text-siaBlue font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    ${qNum}
+                                </span>
+                                <div class="flex-1">
+                                    ${q.title ? `<div class="text-xs font-black uppercase tracking-wide text-siaRed mb-1">${escapeHTML(q.title)}</div>` : ''}
+                                    ${sceneHTML}
+                                    ${q.imageId ? `<img data-imgid="${escapeHTML(q.imageId)}" alt="Question image" class="hidden my-3 rounded-2xl border border-slate-200 max-w-full max-h-96 object-contain">` : ''}
+                                    <p class="font-bold text-slate-900 text-sm sm:text-base leading-snug whitespace-pre-line">${escapeHTML(q.prompt)}</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0">${ptsLabel}</span>
+                        </div>
+                        ${inputHTML}
+                    `;
+                    bodyDiv.appendChild(qDiv);
+                });
+
+                secCard.innerHTML = headerHTML;
+                secCard.appendChild(bodyDiv);
+                container.appendChild(secCard);
+            });
+        }
+
+        window.recordStudentAnswer = function(qId, value, selectedIdx, totalOpts) {
+            studentAnswers[qId] = value;
+            for (let i = 0; i < totalOpts; i++) {
+                const el = document.getElementById(`opt-card-${qId}-${i}`);
+                if (el) {
+                    if (i === selectedIdx) el.classList.add('selected');
+                    else el.classList.remove('selected');
+                }
+            }
+            updateExamProgress();
+        };
+
+        window.recordTextAnswer = function(qId, value) {
+            if (value.trim().length > 0) {
+                studentAnswers[qId] = value.trim();
+            } else {
+                delete studentAnswers[qId];
+            }
+            updateExamProgress();
+        };
+
+        window.recordWritingAnswer = function(qId, value) {
+            recordTextAnswer(qId, value);
+            const words = value.trim() ? value.trim().split(/\s+/).length : 0;
+            const counterEl = document.getElementById(`wordCount_${qId}`);
+            if (counterEl) {
+                counterEl.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
+                if (words >= 60 && words <= 85) {
+                    counterEl.className = "font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg";
+                } else if (words > 0) {
+                    counterEl.className = "font-bold text-siaBlue bg-siaBlue-light px-2.5 py-1 rounded-lg";
+                } else {
+                    counterEl.className = "font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg";
+                }
+            }
+        };
+
+        function updateExamProgress() {
+            const total = examConfig.questions.length;
+            const answered = Object.keys(studentAnswers).length;
+            document.getElementById('answeredCount').textContent = answered;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+            document.getElementById('examProgressBar').style.width = `${pct}%`;
+        }
+
+        window.confirmEarlySubmit = function() {
+            const total = examConfig.questions.length;
+            const answered = Object.keys(studentAnswers).length;
+            const unanswered = total - answered;
+            const msg = unanswered > 0
+                ? `You have answered ${answered} out of ${total} questions (${unanswered} unanswered). Do you want to submit now?`
+                : `You have answered all ${total} questions. Ready to submit your final answers?`;
+
+            openConfirmModal("Submit Examination?", msg, () => submitExamNow(false));
+        };
+
+        // -----------------------------------------------------------
+        // 5. AUTO-GRADING & SUBMISSION TO FIREBASE
+        // -----------------------------------------------------------
+        let pendingSubmissionRecord = null;
+
+        async function submitExamNow(isAutoTimeout) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('examStickyBar').classList.add('hidden');
+
+            const elapsedSecs = Math.max(1, Math.round((Date.now() - examStartTime) / 1000));
+            const timeTakenStr = `${String(Math.floor(elapsedSecs / 60)).padStart(2, '0')}:${String(elapsedSecs % 60).padStart(2, '0')}`;
+
+            pendingSubmissionRecord = {
+                studentName: activeStudent.name,
+                studentPhone: activeStudent.phone,
+                studentGroup: activeStudent.group,
+                examTitle: examConfig.examTitle,
+                timeTaken: timeTakenStr,
+                submittedAtISO: new Date().toISOString(),
+                submittedAtMs: Date.now(),
+                answers: studentAnswers,
+                graded: false
+            };
+            document.getElementById('viewStudentExam').classList.add('hidden');
+            document.getElementById('viewStudentDone').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('doneStudentName').textContent = activeStudent.name;
+            await sendPendingSubmission();
+        }
+
+        window.sendPendingSubmission = async function() {
+            const okBox = document.getElementById('doneOk');
+            const failBox = document.getElementById('doneFail');
+            okBox.classList.add('hidden');
+            failBox.classList.add('hidden');
+            if (!pendingSubmissionRecord) return;
+            try {
+                if (!isCloudReady || !db || !currentUser) throw new Error("not connected");
+                await addDoc(collection(db, ...dataPath('submissions')), pendingSubmissionRecord);
+                pendingSubmissionRecord = null;
+                okBox.classList.remove('hidden');
+            } catch (err) {
+                console.error("Failed saving submission:", err);
+                failBox.classList.remove('hidden');
+            }
+        };
+
+        function renderStudentResultView(record, sectionStats) {
+            document.getElementById('viewStudentExam').classList.add('hidden');
+            document.getElementById('viewStudentResult').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('resStudentName').textContent = record.studentName;
+            document.getElementById('resExamMeta').textContent = `${record.examTitle} • Group: ${record.studentGroup}`;
+            document.getElementById('resAutoScore').textContent = record.autoEarned;
+            document.getElementById('resAutoMax').textContent = record.autoPossible;
+            document.getElementById('resPercentage').textContent = `${record.percentage}%`;
+            document.getElementById('resTimeTaken').textContent = record.timeTaken;
+
+            const writingNoteEl = document.getElementById('resWritingNote');
+            if (record.hasWriting) {
+                writingNoteEl.textContent = `Pending (0 / ${record.writingPossible} pts)`;
+                writingNoteEl.className = "text-sm font-bold mt-1.5 text-amber-300";
+            } else {
+                writingNoteEl.textContent = "N/A";
+                writingNoteEl.className = "text-sm font-bold mt-1.5 text-blue-200";
+            }
+
+            const badge = document.getElementById('resultStatusBadge');
+            if (record.passed) {
+                badge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500 text-white mb-3 shadow";
+                badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> PASSED (Auto-Graded Section)`;
+            } else {
+                badge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-siaRed text-white mb-3 shadow";
+                badge.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> NEEDS REVIEW (Below ${examConfig.passScore}%)`;
+            }
+
+            // Build formatted WhatsApp / Copy Report
+            lastResultReportText = [
+                `🇺🇸 *${examConfig.brandName}*`,
+                `📋 *${record.examTitle}*`,
+                `-------------------------`,
+                `👤 *Student:* ${record.studentName}`,
+                `📱 *Phone:* ${record.studentPhone}`,
+                `👥 *Group:* ${record.studentGroup}`,
+                `✅ *Auto-Graded Score:* ${record.autoEarned} / ${record.autoPossible} (${record.percentage}%)`,
+                record.hasWriting ? `✍️ *Writing Section:* Pending Teacher Review (${record.writingPossible} pts)` : null,
+                `⏱️ *Time Taken:* ${record.timeTaken}`,
+                `🏆 *Status:* ${record.passed ? 'PASSED' : 'NEEDS REVIEW'}`
+            ].filter(Boolean).join('\n');
+
+            // Render Section Breakdown
+            const secContainer = document.getElementById('resSectionBreakdown');
+            secContainer.innerHTML = '';
+            Object.entries(sectionStats).forEach(([secName, st]) => {
+                const pct = st.possible > 0 ? Math.round((st.earned / st.possible) * 100) : 0;
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/70';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                        <span class="truncate pr-2">${escapeHTML(secName)}</span>
+                        <span class="shrink-0 ${st.isWriting ? 'text-amber-600' : 'text-siaBlue'}">
+                            ${st.isWriting ? `Pending (${st.possible} pts)` : `${st.earned}/${st.possible} (${pct}%)`}
+                        </span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                        <div class="h-full ${st.isWriting ? 'bg-amber-400' : 'bg-siaBlue'}" style="width: ${st.isWriting ? 100 : pct}%"></div>
+                    </div>
+                `;
+                secContainer.appendChild(card);
+            });
+
+            // Render Detailed Review
+            const revContainer = document.getElementById('resDetailedReview');
+            revContainer.innerHTML = '';
+            record.detailedReview.forEach((item, idx) => {
+                const row = document.createElement('div');
+                let borderClass = 'border-slate-200 bg-slate-50';
+                let statusIcon = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Teacher Graded</span>';
+
+                if (item.isCorrect === true) {
+                    borderClass = 'border-emerald-200 bg-emerald-50/40';
+                    statusIcon = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-check mr-1"></i>+${item.pointsEarned} pt</span>`;
+                } else if (item.isCorrect === false) {
+                    borderClass = 'border-rose-200 bg-rose-50/40';
+                    statusIcon = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-siaRed"><i class="fa-solid fa-xmark mr-1"></i>0 / ${item.pointsPossible}</span>`;
+                }
+
+                row.className = `p-4 rounded-2xl border ${borderClass}`;
+                row.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div class="font-bold text-sm text-slate-900"><span class="text-siaBlue mr-1">Q${idx + 1}.</span> ${escapeHTML(item.prompt)}</div>
+                        <div class="shrink-0">${statusIcon}</div>
+                    </div>
+                    <div class="text-xs sm:text-sm space-y-1 pl-1">
+                        <div>
+                            <span class="text-slate-500 font-semibold">Your Answer:</span>
+                            <span class="font-bold ${item.isCorrect === false ? 'text-siaRed' : 'text-slate-800'}">${escapeHTML(item.studentAnswer)}</span>
+                        </div>
+                        ${item.isCorrect === false ? `
+                        <div>
+                            <span class="text-slate-500 font-semibold">Correct Answer:</span>
+                            <span class="font-bold text-emerald-700">${escapeHTML(item.correctAnswer)}</span>
+                        </div>` : ''}
+                    </div>
+                `;
+                revContainer.appendChild(row);
+            });
+        }
+
+        window.shareResultWhatsApp = function() {
+            const encoded = encodeURIComponent(lastResultReportText);
+            window.open(`https://wa.me/?text=${encoded}`, '_blank');
+        };
+
+        window.copyResultSummary = function() {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = lastResultReportText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            showToast("Score report copied to clipboard!", "success");
+        };
+
+        // -----------------------------------------------------------
+        // 6. TEACHER ADMIN AUTHENTICATION & TABS
+        // -----------------------------------------------------------
+        window.openAdminModal = function() {
+            if (isAdminLoggedIn) {
+                enterAdminDashboard();
+                return;
+            }
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            openModal('adminPinModal');
+            setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+        };
+
+        window.verifyAdminPin = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmailInput').value.trim();
+            const pass = document.getElementById('adminPinInput').value;
+            const errEl = document.getElementById('pinErrorMsg');
+            errEl.classList.add('hidden');
+            if (!auth) {
+                errEl.textContent = "Not connected to the cloud. Check the Firebase settings.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, pass);
+                currentUser = cred.user;
+                isTeacher = true;
+                isAdminLoggedIn = true;
+                closeModal('adminPinModal');
+                subscribeToExamKey();
+                subscribeToSubmissions();
+                enterAdminDashboard();
+                showToast("Welcome back, Teacher!", "success");
+            } catch (ex) {
+                console.error(ex);
+                errEl.textContent = "Incorrect email or password.";
+                errEl.classList.remove('hidden');
+            }
+        };
+
+        function enterAdminDashboard() {
+            document.getElementById('viewStudentStart').classList.add('hidden');
+            document.getElementById('viewStudentExam').classList.add('hidden');
+            document.getElementById('viewStudentResult').classList.add('hidden');
+            document.getElementById('examStickyBar').classList.add('hidden');
+            document.getElementById('btnAdminNav').classList.add('hidden');
+            document.getElementById('btnExitAdmin').classList.remove('hidden');
+            document.getElementById('viewAdminDashboard').classList.remove('hidden');
+
+            refreshUIWithExamConfig();
+            renderAdminSubmissions();
+            switchAdminTab('results');
+        }
+
+        window.exitAdminMode = function() {
+            isAdminLoggedIn = false;
+            const done = () => location.reload();
+            if (auth) signOut(auth).then(done, done); else done();
+        };
+
+        window.switchAdminTab = function(tabName) {
+            const tabs = ['results', 'questions', 'settings'];
+            tabs.forEach(t => {
+                const cap = t.charAt(0).toUpperCase() + t.slice(1);
+                const panel = document.getElementById(`adminTab${cap}`);
+                const btn = document.getElementById(`tabBtn${cap}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-siaBlue text-white shadow transition flex items-center gap-2";
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition flex items-center gap-2";
+                }
+            });
+        };
+
+        // -----------------------------------------------------------
+        // 7. ADMIN TAB 1: LIVE RESULTS & WRITING GRADING
+        // -----------------------------------------------------------
+        window.renderAdminSubmissions = function() {
+            const query = (document.getElementById('searchSubmissionsInput')?.value || "").toLowerCase().trim();
+            const filtered = submissionsList.filter(s =>
+                (s.studentName || "").toLowerCase().includes(query) ||
+                (s.studentPhone || "").toLowerCase().includes(query) ||
+                (s.studentGroup || "").toLowerCase().includes(query)
+            );
+
+            // Compute KPIs
+            const total = submissionsList.length;
+            let sumPct = 0;
+            let passCount = 0;
+            let pendingWritingCount = 0;
+
+            submissionsList.forEach(s => {
+                const totalEarned = (s.autoEarned || 0) + (s.writingEarned || 0);
+                const totalMax = (s.autoPossible || 0) + (s.writingGraded ? (s.writingPossible || 0) : 0);
+                const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : (s.percentage || 0);
+                sumPct += pct;
+                if (pct >= (examConfig.passScore || 60)) passCount++;
+                if (s.hasWriting && !s.writingGraded) pendingWritingCount++;
+            });
+
+            document.getElementById('kpiTotalStudents').textContent = total;
+            document.getElementById('kpiAvgScore').textContent = total > 0 ? `${Math.round(sumPct / total)}%` : "0%";
+            document.getElementById('kpiPassRate').textContent = total > 0 ? `${Math.round((passCount / total) * 100)}%` : "0%";
+            document.getElementById('kpiPendingWriting').textContent = pendingWritingCount;
+
+            const tbody = document.getElementById('adminSubmissionsTableBody');
+            const emptyState = document.getElementById('emptySubmissionsState');
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach((sub) => {
+                const totalEarned = (sub.autoEarned || 0) + (sub.writingEarned || 0);
+                const totalMax = (sub.autoPossible || 0) + (sub.writingGraded ? (sub.writingPossible || 0) : 0);
+                const finalPct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+                const isPass = finalPct >= (examConfig.passScore || 60);
+
+                const dateStr = sub.submittedAtISO
+                    ? new Date(sub.submittedAtISO).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+                    : 'Just now';
+
+                let writingBadge = '<span class="text-xs text-slate-400">None</span>';
+                if (sub.hasWriting) {
+                    writingBadge = sub.writingGraded
+                        ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-siaBlue">${sub.writingEarned}/${sub.writingPossible} pts</span>`
+                        : `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Needs Grade</span>`;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/90 transition';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-slate-900">${escapeHTML(sub.studentName)}</div>
+                        <div class="text-xs text-slate-500">${escapeHTML(sub.studentPhone)}</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs font-semibold text-slate-600">${escapeHTML(sub.studentGroup || 'General')}</td>
+                    <td class="py-3.5 px-4 font-bold text-slate-800">${sub.autoEarned} / ${sub.autoPossible}</td>
+                    <td class="py-3.5 px-4">${writingBadge}</td>
+                    <td class="py-3.5 px-4 font-black text-siaBlue">${finalPct}%</td>
+                    <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isPass ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-siaRed'}">
+                            ${isPass ? 'PASS' : 'FAIL'}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs text-slate-500 whitespace-nowrap">${dateStr}</td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
+                        <button onclick="viewSubmissionDetails('${sub.docId}')" class="px-3 py-1.5 rounded-xl bg-siaBlue-light hover:bg-siaBlue hover:text-white text-siaBlue text-xs font-bold transition">
+                            Review / Grade
+                        </button>
+                        <button onclick="confirmDeleteSubmission('${sub.docId}', '${escapeHTML(sub.studentName)}')" class="p-1.5 rounded-xl text-slate-400 hover:text-siaRed hover:bg-rose-50 transition" title="Delete Entry">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        };
+
+        window.viewSubmissionDetails = function(docId) {
+            const sub = submissionsList.find(s => s.docId === docId);
+            if (!sub) return;
+
+            document.getElementById('subModalStudentName').textContent = sub.studentName;
+            document.getElementById('subModalMeta').textContent = `Phone: ${sub.studentPhone} • Group: ${sub.studentGroup} • Time: ${sub.timeTaken}`;
+
+            const updateTotalDisplay = () => {
+                const earned = (sub.autoEarned || 0) + (sub.writingEarned || 0);
+                const possible = (sub.autoPossible || 0) + (sub.writingPossible || 0);
+                const pct = possible > 0 ? Math.round((earned / possible) * 100) : 0;
+                document.getElementById('subModalTotalScore').textContent = `${earned} / ${possible} (${pct}%)`;
+            };
+            updateTotalDisplay();
+
+            const body = document.getElementById('subModalBody');
+            body.innerHTML = '';
+
+            (sub.detailedReview || []).forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2';
+
+                let writingGradingUI = '';
+                if (item.type === 'writing') {
+                    writingGradingUI = `
+                        <div class="mt-3 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-amber-50 p-3 rounded-xl">
+                            <span class="text-xs font-extrabold text-amber-900">Assign Writing Score (Max ${item.pointsPossible} pts):</span>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="writingScoreInput_${sub.docId}" min="0" max="${item.pointsPossible}" value="${sub.writingEarned || 0}"
+                                    class="w-20 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-sm font-black text-center">
+                                <button onclick="saveWritingGrade('${sub.docId}', ${item.pointsPossible})" class="px-3.5 py-1.5 rounded-lg bg-siaBlue hover:bg-siaBlue-mid text-white text-xs font-bold">
+                                    Save Grade
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="font-bold text-sm text-slate-900">Q${idx + 1}. ${escapeHTML(item.prompt)}</div>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                            item.type === 'writing' ? 'bg-amber-100 text-amber-800' :
+                            (item.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-siaRed')
+                        }">
+                            ${item.type === 'writing' ? `${sub.writingEarned || 0}/${item.pointsPossible} pts` : `${item.pointsEarned}/${item.pointsPossible} pts`}
+                        </span>
+                    </div>
+                    <div class="text-xs sm:text-sm bg-white p-3 rounded-xl border border-slate-200">
+                        <div class="text-slate-500 font-semibold mb-0.5">Student's Response:</div>
+                        <div class="font-bold text-slate-900 whitespace-pre-wrap">${escapeHTML(item.studentAnswer)}</div>
+                        ${item.isCorrect === false ? `<div class="mt-1.5 text-emerald-700 font-bold text-xs">Correct Answer: ${escapeHTML(item.correctAnswer)}</div>` : ''}
+                    </div>
+                    ${writingGradingUI}
+                `;
+                body.appendChild(card);
+            });
+
+            openModal('submissionDetailModal');
+        };
+
+        window.saveWritingGrade = async function(docId, maxPts) {
+            const input = document.getElementById(`writingScoreInput_${docId}`);
+            if (!input) return;
+            const score = Math.min(maxPts, Math.max(0, parseInt(input.value, 10) || 0));
+
+            const sub = submissionsList.find(s => s.docId === docId);
+            if (!sub) return;
+
+            sub.writingEarned = score;
+            sub.writingGraded = true;
+            const totalEarned = (sub.autoEarned || 0) + score;
+            const totalPossible = (sub.autoPossible || 0) + (sub.writingPossible || 0);
+            sub.percentage = totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 100) : 0;
+            sub.passed = sub.percentage >= (examConfig.passScore || 60);
+
+            if (isCloudReady && db && isTeacher && !docId.startsWith('local_')) {
+                try {
+                    const subDocRef = doc(db, ...dataPath('submissions', docId));
+                    await updateDoc(subDocRef, {
+                        writingEarned: sub.writingEarned,
+                        writingGraded: true,
+                        percentage: sub.percentage,
+                        passed: sub.passed
+                    });
+                } catch (err) {
+                    console.error("Update writing score error:", err);
+                }
+            }
+
+            renderAdminSubmissions();
+            viewSubmissionDetails(docId);
+            showToast("Writing score saved!", "success");
+        };
+
+        window.confirmDeleteSubmission = function(docId, studentName) {
+            openConfirmModal(
+                "Delete Submission?",
+                `Are you sure you want to permanently delete the result for "${studentName}"?`,
+                async () => {
+                    if (isCloudReady && db && isTeacher && !docId.startsWith('local_')) {
+                        try {
+                            await deleteDoc(doc(db, ...dataPath('submissions', docId)));
+                        } catch (err) {
+                            console.error("Delete submission error:", err);
+                        }
+                    } else {
+                        submissionsList = submissionsList.filter(s => s.docId !== docId);
+                        renderAdminSubmissions();
+                    }
+                    showToast("Submission deleted.", "success");
+                }
+            );
+        };
+
+        window.exportResultsCSV = function() {
+            if (submissionsList.length === 0) {
+                showToast("No submissions to export yet.", "warning");
+                return;
+            }
+            const headers = ["Student Name", "Phone", "Group", "Auto Score", "Auto Max", "Writing Score", "Writing Max", "Final %", "Status", "Time Taken", "Submitted Date"];
+            const rows = submissionsList.map(s => {
+                const totalEarned = (s.autoEarned || 0) + (s.writingEarned || 0);
+                const totalMax = (s.autoPossible || 0) + (s.writingGraded ? (s.writingPossible || 0) : 0);
+                const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+                const status = pct >= (examConfig.passScore || 60) ? "PASS" : "FAIL";
+                return [
+                    `"${(s.studentName || "").replace(/"/g, '""')}"`,
+                    `"${(s.studentPhone || "").replace(/"/g, '""')}"`,
+                    `"${(s.studentGroup || "").replace(/"/g, '""')}"`,
+                    s.autoEarned || 0,
+                    s.autoPossible || 0,
+                    s.writingEarned || 0,
+                    s.writingPossible || 0,
+                    `${pct}%`,
+                    status,
+                    `"${s.timeTaken || ""}"`,
+                    `"${s.submittedAtISO || ""}"`
+                ].join(",");
+            });
+
+            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+            const link = document.createElement("a");
+            link.setAttribute("href", encodeURI(csvContent));
+            link.setAttribute("download", `SayItAmerican_A1_Results_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Results exported to CSV!", "success");
+        };
+
+        // -----------------------------------------------------------
+        // 8. ADMIN TAB 2: EASY QUESTION EDITOR (CRUD)
+        // -----------------------------------------------------------
+        function populateAdminSectionFilter() {
+            const select = document.getElementById('adminSectionFilter');
+            if (!select) return;
+            const currentVal = select.value;
+            const sections = [...new Set(examConfig.questions.map(q => q.section || "General"))];
+            select.innerHTML = `<option value="ALL">All Sections (${examConfig.questions.length})</option>` +
+                sections.map(sec => `<option value="${escapeHTML(sec)}">${escapeHTML(sec)}</option>`).join('');
+            if (sections.includes(currentVal)) select.value = currentVal;
+        }
+
+        window.renameCurrentSection = function() {
+            const select = document.getElementById('adminSectionFilter');
+            const oldName = select.value;
+            const newName = document.getElementById('renameSectionInput').value.trim();
+            if (oldName === "ALL" || !newName) {
+                showToast("Pick a section and type its new name.", "warning");
+                return;
+            }
+            examConfig.questions.forEach((q) => {
+                if ((q.section || "General") === oldName) q.section = newName;
+            });
+            refreshUIWithExamConfig();
+            select.value = newName;
+            document.getElementById('renameSectionInput').dataset.for = '';
+            renderAdminQuestionsList();
+            autoPublish();
+        };
+
+        window.renderAdminQuestionsList = function() {
+            const filterSec = document.getElementById('adminSectionFilter')?.value || "ALL";
+            const renameWrap = document.getElementById('renameSectionWrap');
+            if (renameWrap) {
+                if (filterSec === "ALL") {
+                    renameWrap.classList.add('hidden');
+                } else {
+                    renameWrap.classList.remove('hidden');
+                    const ri = document.getElementById('renameSectionInput');
+                    if (ri.dataset.for !== filterSec) { ri.value = filterSec; ri.dataset.for = filterSec; }
+                }
+            }
+            const listEl = document.getElementById('adminQuestionsList');
+            listEl.innerHTML = '';
+
+            examConfig.questions.forEach((q, idx) => {
+                if (filterSec !== "ALL" && (q.section || "General") !== filterSec) return;
+
+                const typeLabels = {
+                    mcq: "Multiple Choice",
+                    tf: "True / False",
+                    fill: "Fill-in-the-Blank",
+                    writing: "Writing Task"
+                };
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs hover:border-siaBlue/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+                card.innerHTML = `
+                    <div class="space-y-1.5 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-siaBlue text-white font-black text-xs">Q${idx + 1}</span>
+                            <span class="text-xs font-bold text-siaBlue bg-siaBlue-light px-2.5 py-0.5 rounded-lg">${escapeHTML(q.section || 'General')}</span>
+                            <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg">${typeLabels[q.type] || q.type}</span>
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg">${q.points} pt(s)</span>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base">${escapeHTML(q.prompt)}${q.imageId ? ' <i class="fa-regular fa-image text-siaBlue"></i>' : ''}</p>
+                        ${q.type !== 'writing' ? `
+                        <p class="text-xs text-slate-500">
+                            Correct Answer: <strong class="text-emerald-700">${escapeHTML(String(q.correctAnswer || ''))}</strong>
+                        </p>` : ''}
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                        <button onclick="moveQuestion(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-700 text-xs" title="Move Up">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </button>
+                        <button onclick="moveQuestion(${idx}, 1)" ${idx === examConfig.questions.length - 1 ? 'disabled' : ''} class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-700 text-xs" title="Move Down">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </button>
+                        <button onclick="duplicateQuestion(${idx})" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs" title="Duplicate this question">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <button onclick="openQuestionModal(${idx})" class="px-3 py-2 rounded-xl bg-siaBlue-light hover:bg-siaBlue hover:text-white text-siaBlue text-xs font-bold transition flex items-center gap-1">
+                            <i class="fa-solid fa-pen"></i> Edit
+                        </button>
+                        <button onclick="deleteQuestionAt(${idx})" class="p-2 rounded-xl bg-rose-50 hover:bg-siaRed hover:text-white text-siaRed text-xs transition" title="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        };
+
+        // Auto-publish: every change is saved & published automatically (short delay to group quick edits)
+        let autoSaveTimer = null;
+        function autoPublish() {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(() => { saveExamConfigToCloud(); }, 600);
+        }
+
+        window.duplicateQuestion = function(index) {
+            const src = examConfig.questions[index];
+            if (!src) return;
+            const copy = JSON.parse(JSON.stringify(src));
+            copy.id = `q_${Date.now()}`;
+            examConfig.questions.splice(index + 1, 0, copy);
+            populateAdminSectionFilter();
+            renderAdminQuestionsList();
+            document.getElementById('adminQuestionsBadge').textContent = examConfig.questions.length;
+            autoPublish();
+            openQuestionModal(index + 1);
+        };
+
+        window.moveQuestion = function(index, direction) {
+            const newIdx = index + direction;
+            if (newIdx < 0 || newIdx >= examConfig.questions.length) return;
+            const temp = examConfig.questions[index];
+            examConfig.questions[index] = examConfig.questions[newIdx];
+            examConfig.questions[newIdx] = temp;
+            renderAdminQuestionsList();
+            autoPublish();
+        };
+
+        window.deleteQuestionAt = function(index) {
+            openConfirmModal(
+                "Delete Question?",
+                `Remove Question #${index + 1} from the exam?`,
+                () => {
+                    examConfig.questions.splice(index, 1);
+                    populateAdminSectionFilter();
+                    renderAdminQuestionsList();
+                    document.getElementById('adminQuestionsBadge').textContent = examConfig.questions.length;
+                    autoPublish();
+                }
+            );
+        };
+
+        // ---------- Question images (stored as small compressed docs in Firestore) ----------
+        let pendingImageData = null;
+        let editorImageId = null;
+        let editorImageRemoved = false;
+        const imageUploadQueue = {};
+        const imageCache = {};
+
+        function compressImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const scale = Math.min(1, 900 / Math.max(img.width, img.height));
+                        const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+                        const c = document.createElement('canvas');
+                        c.width = w; c.height = h;
+                        const ctx = c.getContext('2d');
+                        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        let q = 0.8, out = c.toDataURL('image/jpeg', q);
+                        while (out.length > 600000 && q > 0.3) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+                        resolve(out);
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function setEditorImagePreview(src) {
+            const wrap = document.getElementById('qImagePreviewWrap');
+            if (src) {
+                document.getElementById('qImagePreview').src = src;
+                wrap.classList.remove('hidden');
+            } else {
+                document.getElementById('qImagePreview').removeAttribute('src');
+                wrap.classList.add('hidden');
+            }
+        }
+
+        window.handleQuestionImage = async function(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+                pendingImageData = await compressImage(file);
+                editorImageRemoved = false;
+                setEditorImagePreview(pendingImageData);
+            } catch (err) {
+                console.error(err);
+                showToast("Could not read this image. Try another one.", "error");
+            }
+        };
+
+        window.removeQuestionImage = function() {
+            pendingImageData = null;
+            editorImageRemoved = true;
+            document.getElementById('qImageFile').value = '';
+            setEditorImagePreview(null);
+        };
+
+        async function getImageData(id) {
+            if (imageCache[id]) return imageCache[id];
+            if (!db) return null;
+            try {
+                const snap = await getDoc(doc(db, ...dataPath('examConfig', id)));
+                if (snap.exists()) { imageCache[id] = snap.data().data; return imageCache[id]; }
+            } catch (e) { console.error("Image load error:", e); }
+            return null;
+        }
+
+        async function loadQuestionImages() {
+            const imgs = document.querySelectorAll('img[data-imgid]');
+            for (const img of imgs) {
+                const data = await getImageData(img.getAttribute('data-imgid'));
+                if (data) { img.src = data; img.classList.remove('hidden'); }
+            }
+        }
+
+        async function resetEditorImageUI(editIdx) {
+            pendingImageData = null;
+            editorImageRemoved = false;
+            editorImageId = (editIdx >= 0 && examConfig.questions[editIdx]) ? (examConfig.questions[editIdx].imageId || null) : null;
+            document.getElementById('qImageFile').value = '';
+            setEditorImagePreview(null);
+            if (editorImageId) {
+                const data = await getImageData(editorImageId);
+                if (data && editorImageId) setEditorImagePreview(data);
+            }
+        }
+
+        window.openQuestionModal = function(editIdx = -1) {
+            document.getElementById('editQuestionIndex').value = editIdx;
+            const titleEl = document.getElementById('qModalTitle');
+
+            if (editIdx >= 0 && examConfig.questions[editIdx]) {
+                const q = examConfig.questions[editIdx];
+                titleEl.textContent = `Edit Question #${editIdx + 1}`;
+                document.getElementById('qSectionInput').value = q.section || "";
+                document.getElementById('qPointsInput').value = q.points || 1;
+                document.getElementById('qTypeInput').value = q.type || "mcq";
+                document.getElementById('qPromptInput').value = q.prompt || "";
+
+                if (q.type === 'mcq') {
+                    const opts = q.options || ["", "", "", ""];
+                    for (let i = 0; i < 4; i++) {
+                        document.getElementById(`mcqOpt${i}`).value = opts[i] || "";
+                        const radio = document.querySelector(`input[name="mcqCorrectRadio"][value="${i}"]`);
+                        if (radio) radio.checked = (opts[i] === q.correctAnswer);
+                    }
+                } else if (q.type === 'tf') {
+                    const radio = document.querySelector(`input[name="tfCorrectRadio"][value="${q.correctAnswer}"]`);
+                    if (radio) radio.checked = true;
+                } else if (q.type === 'fill') {
+                    document.getElementById('fillCorrectInput').value = q.correctAnswer || "";
+                }
+            } else {
+                titleEl.textContent = "Add New Question";
+                document.getElementById('questionForm').reset();
+                document.getElementById('editQuestionIndex').value = -1;
+                const lastQ = examConfig.questions[examConfig.questions.length - 1];
+                document.getElementById('qSectionInput').value = lastQ ? (lastQ.section || "") : "";
+                document.getElementById('qPointsInput').value = 1;
+                document.getElementById('qTypeInput').value = "mcq";
+            }
+
+            const secList = document.getElementById('sectionSuggestions');
+            if (secList) {
+                secList.innerHTML = [...new Set(examConfig.questions.map(q => q.section).filter(Boolean))]
+                    .map(sec => `<option value="${escapeHTML(sec)}">`).join('');
+            }
+            toggleQuestionTypeFields();
+            resetEditorImageUI(editIdx);
+            openModal('questionEditorModal');
+        };
+
+        window.toggleQuestionTypeFields = function() {
+            const type = document.getElementById('qTypeInput').value;
+            document.getElementById('mcqFieldsArea').classList.toggle('hidden', type !== 'mcq');
+            document.getElementById('tfFieldsArea').classList.toggle('hidden', type !== 'tf');
+            document.getElementById('fillFieldsArea').classList.toggle('hidden', type !== 'fill');
+            document.getElementById('writingFieldsArea').classList.toggle('hidden', type !== 'writing');
+        };
+
+        window.saveQuestionFromModal = function(e) {
+            e.preventDefault();
+            const editIdx = parseInt(document.getElementById('editQuestionIndex').value, 10);
+            const section = document.getElementById('qSectionInput').value.trim();
+            const points = Math.max(1, parseInt(document.getElementById('qPointsInput').value, 10) || 1);
+            const type = document.getElementById('qTypeInput').value;
+            const prompt = document.getElementById('qPromptInput').value.trim();
+
+            const newQ = {
+                id: editIdx >= 0 ? examConfig.questions[editIdx].id : `q_${Date.now()}`,
+                section,
+                type,
+                prompt,
+                points
+            };
+
+            const prevQ = editIdx >= 0 ? examConfig.questions[editIdx] : null;
+            if (prevQ) {
+                if (prevQ.title) newQ.title = prevQ.title;
+                if (prevQ.scene) newQ.scene = prevQ.scene;
+            }
+            if (pendingImageData) {
+                const newImgId = `img_${newQ.id}_${Date.now()}`;
+                imageUploadQueue[newImgId] = pendingImageData;
+                imageCache[newImgId] = pendingImageData;
+                newQ.imageId = newImgId;
+            } else if (editorImageId && !editorImageRemoved) {
+                newQ.imageId = editorImageId;
+            }
+
+            if (type === 'mcq') {
+                const opts = [0, 1, 2, 3].map(i => document.getElementById(`mcqOpt${i}`).value.trim());
+                if (opts.some(o => !o)) {
+                    showToast("Please fill in all 4 multiple-choice options.", "error");
+                    return;
+                }
+                const selectedRadio = document.querySelector('input[name="mcqCorrectRadio"]:checked');
+                const correctIdx = selectedRadio ? parseInt(selectedRadio.value, 10) : 0;
+                newQ.options = opts;
+                newQ.correctAnswer = opts[correctIdx];
+            } else if (type === 'tf') {
+                const selectedTf = document.querySelector('input[name="tfCorrectRadio"]:checked');
+                newQ.correctAnswer = selectedTf ? selectedTf.value : "True";
+            } else if (type === 'fill') {
+                const ans = document.getElementById('fillCorrectInput').value.trim();
+                if (!ans) {
+                    showToast("Please enter the accepted correct answer.", "error");
+                    return;
+                }
+                newQ.correctAnswer = ans;
+            } else if (type === 'writing') {
+                newQ.correctAnswer = "Teacher Graded";
+            }
+
+            if (editIdx >= 0) {
+                examConfig.questions[editIdx] = newQ;
+            } else {
+                examConfig.questions.push(newQ);
+            }
+
+            closeModal('questionEditorModal');
+            populateAdminSectionFilter();
+            renderAdminQuestionsList();
+            document.getElementById('adminQuestionsBadge').textContent = examConfig.questions.length;
+            autoPublish();
+        };
+
+        // -----------------------------------------------------------
+        // 9. ADMIN TAB 3: SETTINGS, CLOUD PUBLISH, BACKUP & RESET
+        // -----------------------------------------------------------
+        window.applyAndSaveSettings = async function() {
+            examConfig.brandName = document.getElementById('setBrandName').value.trim() || "SAY IT AMERICAN";
+            examConfig.examTitle = document.getElementById('setExamTitle').value.trim() || "A1 Beginner Final Written Examination";
+            examConfig.durationMinutes = Math.max(5, parseInt(document.getElementById('setDuration').value, 10) || 75);
+            examConfig.passScore = Math.min(100, Math.max(1, parseInt(document.getElementById('setPassScore').value, 10) || 60));
+            examConfig.readingPassage = document.getElementById('setReadingPassage').value.trim();
+
+            await saveExamConfigToCloud();
+        };
+
+        window.saveExamConfigToCloud = async function() {
+            refreshUIWithExamConfig();
+            if (!isCloudReady || !db || !isTeacher) {
+                showToast("Not connected as teacher. Changes were NOT saved.", "error");
+                return;
+            }
+            if (!keyLoaded) {
+                showToast("Please wait a second and try again.", "warning");
+                return;
+            }
+            try {
+                const answers = {};
+                const publicQuestions = examConfig.questions.map((q) => {
+                    const { correctAnswer, ...rest } = q;
+                    if (correctAnswer !== undefined && correctAnswer !== null) answers[q.id] = String(correctAnswer);
+                    return rest;
+                });
+                examKeyMap = answers;
+                const usedImageIds = new Set(examConfig.questions.map(q => q.imageId).filter(Boolean));
+                for (const [imgId, data] of Object.entries(imageUploadQueue)) {
+                    if (usedImageIds.has(imgId)) {
+                        await setDoc(doc(db, ...dataPath('examConfig', imgId)), { data });
+                    }
+                    delete imageUploadQueue[imgId];
+                }
+                await setDoc(doc(db, ...dataPath('examKey', 'key')), { answers });
+                const pub = { ...examConfig, questions: publicQuestions };
+                delete pub.adminPin;
+                await setDoc(doc(db, ...dataPath('examConfig', 'activeExamA1_v2')), pub);
+                showToast("All exam changes published live!", "success");
+            } catch (err) {
+                console.error("Failed publishing config:", err);
+                showToast("Error saving. Check connection / Firebase rules.", "error");
+            }
+        };
+
+        window.exportExamJSON = function() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(examConfig, null, 2));
+            const link = document.createElement('a');
+            link.setAttribute("href", dataStr);
+            link.setAttribute("download", `SayItAmerican_ExamBackup_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Exam JSON backup downloaded!", "success");
+        };
+
+        window.importExamJSON = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || !Array.isArray(parsed.questions)) {
+                        showToast("Invalid exam JSON format.", "error");
+                        return;
+                    }
+                    examConfig = { ...DEFAULT_EXAM_CONFIG, ...parsed };
+                    await saveExamConfigToCloud();
+                    showToast("Exam imported and published!", "success");
+                } catch (err) {
+                    showToast("Failed to parse JSON file.", "error");
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        window.resetToDefaultExam = async function() {
+            showToast("To restore the original exam, use Import and choose exam_with_answers.json.", "warning");
+        };
+
+        // -----------------------------------------------------------
+        // 10. MODAL & TOAST UTILITIES
+        // -----------------------------------------------------------
+        window.openModal = function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        };
+
+        window.closeModal = function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        };
+
+        window.openConfirmModal = function(title, message, onConfirmCallback) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalMessage').textContent = message;
+            const actionBtn = document.getElementById('confirmModalActionBtn');
+            actionBtn.onclick = () => {
+                closeModal('customConfirmModal');
+                if (typeof onConfirmCallback === 'function') onConfirmCallback();
+            };
+            openModal('customConfirmModal');
+        };
+
+        let toastTimeout = null;
+        window.showToast = function(message, type = "success") {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+
+            msg.textContent = message;
+            if (type === 'error') {
+                icon.className = "fa-solid fa-circle-xmark text-siaRed text-base";
+            } else if (type === 'warning') {
+                icon.className = "fa-solid fa-triangle-exclamation text-amber-400 text-base";
+            } else {
+                icon.className = "fa-solid fa-circle-check text-emerald-400 text-base";
+            }
+
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        };
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Boot App
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
+        refreshUIWithExamConfig();
+        initFirebase();
+    </script>
+</body>
+</html>
